@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="Quorum Protocol — MCP agent consensus for Robinhood Chain. One agent proposes. Quorum decides. $QUORUM coming soon on Pons.">
+<meta name="description" content="Quorum Protocol — MCP agent consensus for Robinhood Chain. One agent proposes. Quorum decides. $QUORUM is live on Pons. CA 0x54ef8406d3d577ea04b39f92f22362415c0504aa.">
 <link rel="icon" href="data:,">
 <title>Quorum Protocol — One agent proposes. Quorum decides.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -100,6 +100,16 @@ header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);-webkit-backd
   padding:6px 14px;font-size:.78rem;font-weight:600;color:var(--muted);background:rgba(14,18,25,.7)}
 .pill .dot{width:7px;height:7px;border-radius:50%;background:var(--amber)}
 .pill strong{color:var(--text)}
+.pill.live{flex-wrap:wrap;border-radius:16px;padding:9px 10px 9px 14px;max-width:100%;
+  border-color:rgba(75,227,176,.5);background:rgba(75,227,176,.08);box-shadow:0 0 24px rgba(75,227,176,.16)}
+.pill.live .dot{background:var(--mint);box-shadow:0 0 10px var(--mint);animation:pulse 2s infinite;flex:none}
+.pill.live .ca-addr{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.72rem;font-weight:500;
+  color:var(--muted);word-break:break-all;line-height:1.5;flex:1 1 220px;min-width:0}
+.copy-ca{flex:none;background:var(--mint);color:#04120c;border:0;border-radius:999px;
+  padding:7px 14px;font-size:.78rem;font-weight:700;min-height:36px}
+.copy-ca:hover{background:#6cecc0}
+.token-card .pill.live{justify-content:center;text-align:left;margin-bottom:0}
+.token-card .pill.live .ca-addr{flex-basis:100%;text-align:center}
 h1{font-size:clamp(2.5rem,5.6vw,4.15rem);line-height:1.05;letter-spacing:-.025em;margin:24px 0 20px;font-weight:800}
 h1 .accent{color:var(--mint)}
 h1 .dim{color:var(--faint)}
@@ -658,7 +668,7 @@ details:hover,details[open]{border-color:rgba(75,227,176,.38);box-shadow:0 14px 
   <!-- HERO -->
   <div class="wrap hero">
     <div>
-      <span class="pill"><span class="dot"></span><strong>$QUORUM</strong>&nbsp;coming soon on Pons · no contract yet</span>
+      <span class="pill live"><span class="dot"></span><strong>$QUORUM is live on Pons</strong><span class="ca-addr">0x54ef8406d3d577ea04b39f92f22362415c0504aa</span><button class="copy-ca" type="button" data-copy-ca aria-label="Copy $QUORUM contract address">Copy CA</button></span>
       <h1>One agent proposes.<br><span class="accent">Quorum decides.</span></h1>
       <p class="lede">AI agents are fast — and sometimes confidently wrong. Quorum puts a <strong>panel of verifier agents</strong> between an agent and the chain: every on-chain action is proposed, voted on, and executed <strong>only when the threshold is reached</strong>, with a signed receipt for every decision.</p>
       <div class="hero-cta">
@@ -784,7 +794,7 @@ details:hover,details[open]{border-color:rgba(75,227,176,.38);box-shadow:0 14px 
       <div class="sec-head reveal">
         <p class="sec-tag">Quorum Guard · Live token checker</p>
         <h2>Check any token live — scored 0 to 100</h2>
-        <p>Paste a Robinhood Chain contract address. Guard verifies it against the canonical allowlist, then pulls <strong style="color:var(--text)">live market data from DexScreener, GeckoTerminal and Pons</strong> — liquidity, volume, age, website &amp; socials, plus bundle and sniper risk estimates — and scores it 0–100. Since $QUORUM has not launched, <strong style="color:var(--text)">any contract claiming to be QUORUM today is a copycat</strong>.</p>
+        <p>Paste a Robinhood Chain contract address. Guard verifies it against the canonical allowlist, then pulls <strong style="color:var(--text)">live market data from DexScreener, GeckoTerminal and Pons</strong> — liquidity, volume, age, website &amp; socials, plus bundle and sniper risk estimates — and scores it 0–100. $QUORUM is live on Pons — <strong style="color:var(--text)">only 0x54ef8406d3d577ea04b39f92f22362415c0504aa is canonical (ALLOW); any other QUORUM token is a copycat (BLOCK)</strong>.</p>
       </div>
       <div class="guard-grid">
         <div class="panel reveal">
@@ -806,7 +816,7 @@ details:hover,details[open]{border-color:rgba(75,227,176,.38);box-shadow:0 14px 
           <h3>Canonical on Robinhood Chain</h3>
           <p class="sub">The only addresses Guard treats as verified. Anything else claiming these symbols is blocked.</p>
           <div class="canon" id="canonList"></div>
-          <p style="color:var(--faint);font-size:.82rem;margin:16px 0 0">$QUORUM has no contract address yet. When it launches on Pons, the canonical address will be published here first — until then, treat every “QUORUM” token as fake.</p>
+          <p style="color:var(--faint);font-size:.82rem;margin:16px 0 0">$QUORUM is live on Pons. The canonical contract is <span class="mono" style="word-break:break-all">0x54ef8406d3d577ea04b39f92f22362415c0504aa</span> — Guard treats exactly this address as ALLOW, and every other “QUORUM” token as a copycat (BLOCK).</p>
         </div>
       </div>
 
@@ -895,16 +905,16 @@ details:hover,details[open]{border-color:rgba(75,227,176,.38);box-shadow:0 14px 
       <div class="token reveal">
         <div>
           <p class="sec-tag">Token</p>
-          <h2>$QUORUM is coming to Pons</h2>
-          <p>The token will launch on Pons, on Robinhood Chain. Launch details — supply, tax, and timing — will be announced at launch, not promised in advance.</p>
+          <h2>$QUORUM is live on Pons</h2>
+          <p>The token is live on Pons, on Robinhood Chain. Always verify the contract address before trading — it is the only canonical $QUORUM.</p>
           <p>Planned role in the protocol: verifier bonding and fee alignment, so the agents judging transactions have something at stake in judging them well. That design is still being finalised and is not live today.</p>
-          <p class="warn"><strong>No contract exists yet.</strong> Any token trading under the QUORUM name before the official launch announcement is a copycat. Guard above will block it.</p>
+          <p class="warn"><strong>Only one canonical contract:</strong> <span class="mono" style="word-break:break-all">0x54ef8406d3d577ea04b39f92f22362415c0504aa</span>. Any other token trading under the QUORUM name is a copycat — Guard above blocks it.</p>
         </div>
         <div class="token-card">
           <span class="mono">Robinhood Chain · Pons</span>
           <div class="ticker"><span>$</span>QUORUM</div>
-          <p>Coming soon. No presale, no private round, no contract address to copy — yet.</p>
-          <div class="ca-none">CA · not launched — nothing to copy</div>
+          <p>Live on Pons, Robinhood Chain. Copy the canonical contract address:</p>
+          <span class="pill live"><span class="dot"></span><strong>$QUORUM is live on Pons</strong><span class="ca-addr">0x54ef8406d3d577ea04b39f92f22362415c0504aa</span><button class="copy-ca" type="button" data-copy-ca aria-label="Copy $QUORUM contract address">Copy CA</button></span>
         </div>
       </div>
     </div>
@@ -928,7 +938,7 @@ details:hover,details[open]{border-color:rgba(75,227,176,.38);box-shadow:0 14px 
         </details>
         <details class="reveal">
           <summary>Where is the $QUORUM contract address?</summary>
-          <p>There isn't one. $QUORUM has not launched. It will launch on Pons on Robinhood Chain, and the canonical address will be published on this page at launch. Any QUORUM token you can buy today is a copycat — run it through Guard and it will be blocked.</p>
+          <p>$QUORUM is live on Pons, on Robinhood Chain. The canonical contract address is <span class="mono" style="word-break:break-all">0x54ef8406d3d577ea04b39f92f22362415c0504aa</span> — copy it from the pill in the hero or token section. Any other QUORUM token is a copycat — run it through Guard and it will be blocked.</p>
         </details>
         <details class="reveal">
           <summary>What does connecting my wallet do here?</summary>
@@ -963,7 +973,7 @@ details:hover,details[open]{border-color:rgba(75,227,176,.38);box-shadow:0 14px 
         </span>
         <span>Quorum Protocol</span>
       </a>
-      <p>One agent proposes. Quorum decides. $QUORUM coming soon on Pons (Robinhood Chain) — no contract yet, beware copycats. Nothing on this page is financial advice.</p>
+      <p>One agent proposes. Quorum decides. $QUORUM is live on Pons (Robinhood Chain) — CA 0x54ef8406d3d577ea04b39f92f22362415c0504aa. Beware copycats. Nothing on this page is financial advice.</p>
     </div>
     <nav class="foot-links" aria-label="Footer">
       <a href="#simulator">Simulator</a>
@@ -1053,7 +1063,7 @@ var termLines=[
   '<span class="t-dim">[q-1043]</span> allowlist-agent   <span class="t-bad">✗ reject</span> <span class="t-dim">spender not allowlisted</span>',
   '<span class="t-dim">[q-1043]</span> policy-agent      <span class="t-bad">✗ reject</span> <span class="t-dim">violates exact-amount rule</span>',
   '<span class="t-dim">[q-1043]</span> tally 2/7 · threshold 5 → <span class="t-bad">BLOCKED</span> · never signed',
-  '<span class="t-dim">[guard ]</span> token claims “QUORUM” · no canonical CA → <span class="t-bad">BLOCK copycat</span>'
+  '<span class="t-dim">[guard ]</span> token claims “QUORUM” · not the canonical CA → <span class="t-bad">BLOCK copycat</span>'
 ];
 var termBody=$("termBody"), termIdx=0;
 function termTick(){
@@ -1167,6 +1177,7 @@ renderSim(true);
 
 /* ---------- guard ---------- */
 var CANONICAL=[
+  {sym:"QUORUM", addr:"0x54ef8406d3d577ea04b39f92f22362415c0504aa"},
   {sym:"WETH", addr:"0x0Bd7D308f8E1639FAb988df18A8011f41EAcAD73"},
   {sym:"PONS", addr:"0x39dbed3a2bd333467115de45665cc57f813c4571"},
   {sym:"USDG", addr:"0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168"}
@@ -1199,6 +1210,13 @@ function copyText(text,msg){
     document.body.removeChild(ta);
   }
 }
+document.querySelectorAll("[data-copy-ca]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    copyText("0x54ef8406d3d577ea04b39f92f22362415c0504aa","$QUORUM CA copied");
+    var old=btn.textContent; btn.textContent="Copied";
+    setTimeout(function(){btn.textContent=old;},1600);
+  });
+});
 /* ---------- live token checker (DexScreener + Pons) ---------- */
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
   return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
@@ -1242,10 +1260,12 @@ function guardVerdict(addr,detectedSym){
   var lower=addr.toLowerCase(),match=null;
   CANONICAL.forEach(function(t){if(t.addr.toLowerCase()===lower)match=t;});
   var sym=(detectedSym||"").toUpperCase();
+  if(match&&match.sym==="QUORUM")return{cls:"allow",tag:"ALLOW — CANONICAL $QUORUM",override:false,
+    msg:"This is the canonical $QUORUM contract, live on Pons (Robinhood Chain): 0x54ef8406d3d577ea04b39f92f22362415c0504aa. Guard verdict: ALLOW."};
   if(match)return{cls:"allow",tag:"CANONICAL "+match.sym,override:false,
     msg:"This is the canonical "+match.sym+" contract on Robinhood Chain, verified against the Guard allowlist."};
   if(sym==="QUORUM")return{cls:"block",tag:"BLOCK — COPYCAT",override:true,
-    msg:"$QUORUM has not launched and has no contract address. This token calls itself QUORUM, so it is a copycat — the score below is market data only, do not buy it."};
+    msg:"$QUORUM is live on Pons, but this is not its canonical contract (0x54ef8406d3d577ea04b39f92f22362415c0504aa). This token calls itself QUORUM, so it is a copycat — Guard verdict: BLOCK. The score below is market data only, do not buy it."};
   var claimed=CANONICAL.filter(function(t){return t.sym===sym;})[0];
   if(claimed)return{cls:"block",tag:"BLOCK — IMPERSONATOR",override:true,
     msg:"This token calls itself "+sym+" but it is not the canonical "+sym+" ("+claimed.addr+"). The score below is market data only — treat it as an impersonator."};
@@ -1741,8 +1761,8 @@ function tryCanonical(idx){
   $("guardAddr").value=CANONICAL[idx].addr;
   runCheck(CANONICAL[idx].addr,false);
 }
-$("tryWeth").addEventListener("click",function(){tryCanonical(0);});
-$("tryPons").addEventListener("click",function(){tryCanonical(1);});
+$("tryWeth").addEventListener("click",function(){tryCanonical(1);});
+$("tryPons").addEventListener("click",function(){tryCanonical(2);});
 
 
 /* ---------- hamburger menu ---------- */
