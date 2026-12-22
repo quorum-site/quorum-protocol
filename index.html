@@ -104,6 +104,8 @@ header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);-webkit-backd
   border-color:rgba(75,227,176,.5);background:rgba(75,227,176,.08);box-shadow:0 0 24px rgba(75,227,176,.16)}
 .pill.live .dot{background:var(--mint);box-shadow:0 0 10px var(--mint);animation:pulse 2s infinite;flex:none}
 .token-card .pill.live{justify-content:center;text-align:left;margin-bottom:0}
+.pill.live .ca{font-size:.72rem;color:var(--muted);word-break:break-all;min-width:0;line-height:1.5}
+.pill.live .copybtn{flex:none}
 h1{font-size:clamp(2.5rem,5.6vw,4.15rem);line-height:1.05;letter-spacing:-.025em;margin:24px 0 20px;font-weight:800}
 h1 .accent{color:var(--mint)}
 h1 .dim{color:var(--faint)}
@@ -662,7 +664,7 @@ details:hover,details[open]{border-color:rgba(75,227,176,.38);box-shadow:0 14px 
   <!-- HERO -->
   <div class="wrap hero">
     <div>
-      <span class="pill live"><span class="dot"></span><strong>$QUORUM is live on Pons</strong></span>
+      <span class="pill live"><span class="dot"></span><strong>$QUORUM is live on Pons</strong><span class="ca mono">0x1Be0Beb3e327b9b3b1695D0daF2A5cA0Cf3aCcCc</span><button class="copybtn" type="button" data-copy-ca aria-label="Copy $QUORUM contract address">Copy CA</button></span>
       <h1>One agent proposes.<br><span class="accent">Quorum decides.</span></h1>
       <p class="lede">AI agents are fast — and sometimes confidently wrong. Quorum puts a <strong>panel of verifier agents</strong> between an agent and the chain: every on-chain action is proposed, voted on, and executed <strong>only when the threshold is reached</strong>, with a signed receipt for every decision.</p>
       <div class="hero-cta">
@@ -907,7 +909,7 @@ details:hover,details[open]{border-color:rgba(75,227,176,.38);box-shadow:0 14px 
           <span class="mono">Robinhood Chain · Pons</span>
           <div class="ticker"><span>$</span>QUORUM</div>
           <p>Live on Pons, Robinhood Chain.</p>
-          <span class="pill live"><span class="dot"></span><strong>$QUORUM is live on Pons</strong></span>
+          <span class="pill live"><span class="dot"></span><strong>$QUORUM is live on Pons</strong><span class="ca mono">0x1Be0Beb3e327b9b3b1695D0daF2A5cA0Cf3aCcCc</span><button class="copybtn" type="button" data-copy-ca aria-label="Copy $QUORUM contract address">Copy CA</button></span>
         </div>
       </div>
     </div>
@@ -1168,7 +1170,8 @@ renderSim(true);
 var CANONICAL=[
   {sym:"WETH", addr:"0x0Bd7D308f8E1639FAb988df18A8011f41EAcAD73"},
   {sym:"PONS", addr:"0x39dbed3a2bd333467115de45665cc57f813c4571"},
-  {sym:"USDG", addr:"0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168"}
+  {sym:"USDG", addr:"0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168"},
+  {sym:"QUORUM", addr:"0x1Be0Beb3e327b9b3b1695D0daF2A5cA0Cf3aCcCc"}
 ];
 var canonList=$("canonList");
 CANONICAL.forEach(function(t){
@@ -1198,6 +1201,11 @@ function copyText(text,msg){
     document.body.removeChild(ta);
   }
 }
+document.querySelectorAll("[data-copy-ca]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    copyText("0x1Be0Beb3e327b9b3b1695D0daF2A5cA0Cf3aCcCc","$QUORUM CA copied");
+  });
+});
 /* ---------- live token checker (DexScreener + Pons) ---------- */
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
   return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
